@@ -89,6 +89,8 @@ endef
 X :=
 SPACE:=$(X) $(X)
 
+$(info OS is $(OS))
+
 UNAME_M := $(shell uname -m)
 ifeq ($(UNAME_M),x86_64)
   DEVKIT_VS_CPU_VAR_NAME := x86_64
@@ -111,6 +113,8 @@ else ifeq ($(shell uname -p),powerpc)
 else
   $(error "Unknown CPU: $(UNAME_M)")
 endif
+
+$(info OS is $(OS))
 
 ifeq ($(OS),Windows_NT)
   PLATFORM_OS := windows
